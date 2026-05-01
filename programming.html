@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Learning High-Performance Computing with an Online Toolkit</title>
+    <link rel="icon" href="favicon.ico" type="image/x-icon" href=favicon.ico">
+    <meta name="description" content="An online toolkit for learning high-performance computing, covering profiling, tuning, and optimization techniques for HPC applications.">
+    <link rel="stylesheet" href="git_content.css">
+</head>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title> Teach &amp; Computational Systems Learning Toolkit: A Research-Based Guide to Version Control, Parallel Programming, and High-Performance Optimization</title>
+</head>
+
+<body>
+
+<header>
+    <h1>From Code to Performance</h1>
+</header>
+
+<nav>
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li>
+            <a href="Git_and_Git_Hub.html">Git and Git Hub &#x25BE;</a>
+            <ul class="dropdown">
+                <li><a href="git_vs_github.html">Git vs. Github</a></li>
+                <li><a href="create_account.html">Create a Github Account</a></li>
+                <li><a href="hello_world.html">Hello World on Github</a></li>
+                <li><a href="questions.html">Common Questions Beginners Have</a></li>
+                <li><a href="bonus.html">Bonus: Hello World in Git Commands</a></li>
+        </ul>
+        </li>
+        <li>
+            <a href="high_performance_computing.html">High-Performance Computing &#x25BE;</a>
+            <ul class="dropdown">
+                <li><a href="introduction_to_high_performance_computing.html">Introduction to HPC Optimization</a></li>
+                <li><a href="computing.html">Parallel Computing Foundations</a></li>
+                <li><a href="programming.html">MPI & OpenMP Programming</a></li>
+                <li><a href="performance.html">Performance Optimization</a></li>
+                <li><a href="tools.html">Performance Analysis and Tools</a></li>
+            </ul>
+            </li>
+     <li><a href="Tutorials.html">Tutorials &#x25BE;</a>
+         <ul class="dropdown">
+                <li><a href="tutorials_one.html">Tutorial 1: Advanced Git and Github</a></li>
+                <li><a href="tutorials_two.html">Tutorial 2: Introduction to High-Performance Parallel Programming</a></li>
+                <li><a href="tutorials_three.html">Tutorial 3: Practicing Guide to Using Github Pages for Hosting Projects</a></li>
+                <li><a href="tutorials_four.html">Tutorial 4: Measuring Performance in HPC Applications</a></li>
+            </ul>
+        </li>
+        <li><a href="practice_material.html">Practice Material &#x25BE;</a>
+         <ul class="dropdown">
+                <li><a href="Exercise_one.html">Exercise 1: Git & Github Practice Material</a></li>
+                <li><a href="Exercise_two.html">Exercise 2: HPC Practice Material (MPI) & OpenMP)</a></li>
+                <li><a href="Exercise_three.html">Exercise 3: Advanced Git & Github Collaboration</a></li>
+                <li><a href="Exercise_four.html">Exercise 4: Automating Builds with Github Actions</a></li>
+                <li><a href="Exercise_five.html">Exercise 5: MPI + OpenMP Performance Tuning</a></li>
+                <li><a href="Exercise_six.html">Exercise 6: Profiling and Optimization Challenge</a></li>
+                <li><a href="Exercise_seven.html">Exercise 7: Implement Amdahl's Law Experiment</a></li>
+                <li><a href="Exercise_eight.html">Exercise 8: Data Decomposition in MPI</a></li>
+                <li><a href="Exercise_nine.html">Exercise 9: Mini-Project - HPC Stimulation Pipeline</a></li>
+             </ul>
+            </li>
+        <li><a href="further_learning.html">Further Learning</a></li>
+        <li><a href="glossary.html">Glossary</a></li>
+    </ul>
+</nav>
+
+<main>
+    <!-- Section 2 -->
+    <section>
+        <h3>Parallel Computing Foundations</h3>
+        <h2>MPI deep dive (practical patterns & performance)</h2>
+
+        <p><strong>Core MPI Concepts</strong>
+        </p>
+
+   <ul>
+    <li><code> MPI_Init, MPI_Finalize</code> - start/end.</li>
+    <li><code> MPI_Comm_size, MPI_Comm_rank</code> - rank and communicator size.</li>
+    <li><strong>Point-to-point:</strong><code> MPI_Send, MPI_Recv</code> (blocking)<code> MPI_Isend, MPI_Irecv, MPI_Wait</code> (none-blocking) - send/receive messages.</li>
+    <li><strong>Collectives:</strong><code> MPI_Bcast, MPI_Reduce, MPI_Allreduce, MPI_Alltoall, MPI_Scatter, MPI_Gather</code>.</li>
+    <li><strong>Derived datatypes</strong> — let MPI describe non-contiguous memory layouts to avoid manual packing.</li>
+    <li><strong>Communicators</strong> — partition processes (e.g., <code> MPI_Comm_split, MPI_Cart_create</code>).</li>
+    <li><strong>RMA/One-sided:</strong><code> MPI_Put, MPI_Get, MPI_Win*</code>for remote memory access (potentially lower overheard).</li>
+</li>
+   </ul>
+   
+    </section>
+
+    <section>
+        <h2>Blocking vs non-blocking</h2>
+        <ul>
+            <li>Blocking calls (e.g.,<code>MPI_Send</code>) can block the caller until the message is safe to reuse.</li>
+            <li>Non-blocking (<code>MPI_Isend/MPI_Irecv</code>) allow overlap of communication and computation:</li>
+                <ol type ="1">
+                    <ul style="list-style-type: circle;">
+                        <li>post <code>MPI_Isend</code> and <code>MPI_Irecv</code>.</li>
+                    
+                </ul>
+        </ol>
+            <ol type="1" start="2">
+                <ul style="list-style-type: circle;">
+                        <li>Perform useful computation that does not touch the communicated buffers.</li>
+                </ul>
+            </ol>
+
+            <ol type="1" start="3">
+                <ul style="list-style-type: circle;">
+                               <li>call <code>MPI_Wait</code> to synchronize and ensure completion.</li>
+                </ul>
+            </ol>
+        <p><strong>Non-blocking pattern example:</strong></p>
+        <code>MPI_Isend(sendbuf, count, MPI_DOUBLE, dest, tag, comm, &reqs[0]);</code><br>
+        <code>MPI_Irecv(recvbuf, count, MPI_DOUBLE, src, tag, comm, &reqs[1]);</code><br>
+        <code>// do independent work here (compute on other data)</code><br>
+        <code>MPI_Waitall(2, reqs, MPI_STATUSES_IGNORE);</code>
+
+    </section>
+
+    <section>
+        <h2>Reduce/Allreduce tuning</h2>
+        <ul>
+            <li>Prefer <code>MPI_Allreduce</code> to many point-to-point reduces when you need global results — MPI implementations implement optimized tree or recursive doubling algorithms.</li>
+            <li>For custom reductions use <code>MPI_Op_create</code> with correct commutativity</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Derived datatypes</h2>
+        <p>Use MPI datatypes to send submatrices, strided arrays, or complex structures without user packing. Derived datatypes save copies and can improve performance when the MPI implementation supports zero-copy transfers.</p>
+    </section>
+
+    <section>
+        <h2>Communicators and topology</h2>
+        <p>Use <code>MPI_Cart_create</code> for structured nearest-neighbor communication; this lets MPI map ranks to physical topology if supported.</p>
+    </section>
+    <section>
+        <h2>One-sided RMA</h2>
+        <p>RMA can reduce latency for small updates if used carefully (synchronization semantics matter). Use <code>MPI_Win_create, MPI_Put, MPI_Get</code> and passive/active synchronization depending on your pattern.</p>
+    </section>
+
+    <section>
+        <h2>OpenMP deep dive (practical patterns & performance)</h2>
+        <p><strong>Important directives & clauses</strong></p>
+        <ul>
+            <li><code>#pragma omp parallel</code> - create a parallel region.</li>
+            <li><code>#pragma omp for</code> (or <code> parallel for</code>) - worksharing loops.</li>
+            <li><code>schedule (static/dynamic/guided)</code> - how iterations map to threads.</li>
+            <li><code>private(var), firstprivate(var), lastprivate(var), shared(var)</code> - data scoping.</li>
+            <li><code>reduction (+:sum)</code> - safe parallel reductions.</li>
+            <li><code>#pragma omp critical/atomic</code>  - synchronization (use atomic when possible for lower overhead).</li>
+            <li><code>#pragma omp simd</code> - hint to vectorize loop body.</li>
+            <li><code>#pragma omp task / taskloop</code> - asynchronous task; good for irregular parallelism.</li>
+            <li><code>collapse(n)</code> - distributed nested loops</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Thread affinity & environment variables</h2>
+        <p>Common environment variables (export before running):</p>
+        <pre><code> export OMP_NUM_THREADS=16        # number of threads per process</pre></code><br>
+        <pre><code> export OMP_PROC_BIND=close      # bind threads close to the master thread</pre></code><br>
+        <pre><code> export OMP_PLACES=cores         # place threads on cores (or sockets)</pre></code>
+
+    <p>Affinity reduces cross-socket traffic and improves cache locality.</p>
+</section>
+
+<section>
+
+    <h2>Avoid false sharing</h2>
+        <p>False sharing: different threads write to variables that share the same cache line. Solution: pad per-thread data or use arrays indexed by thread id so each thread writes to a separate cache line (align to 64 bytes).
+        </p>
+
+</section>
+
+<section>
+    <h2>OpenMP Tasks</h2>
+    <code>#pragma omp parallel</code><br>
+    <code>#pragma omp single</code><br>
+    <br><code>{</code><br>
+        <br><code>for (i=0; i<n; i++)</code><br>
+        <code>#pragma omp task firstprivate(i)</code><br>
+        <code>do_work(i);</code><br>
+        <code>#pragma omp taskwait</code><br>
+   <br><code>}</code>
+
+<p>Use<code>taskloop</code> in newer OpenMP for parallel loops with fewer overheads</p>
+</section>
+
+<section>
+    <h2>Vectorization</h2>
+    <ul>
+        <li>Guide the complier with <code>#pragma omp simd</code> or <code>__attribute__((aligned(64)))</code>.</li>
+        <li>Ensure loop bodies are simple, no hidden dependencies, and data is aligned.</li>
+        <li>Use complier reports (e.g., <code>-ftree-vectorizer-verbose</code> or Intel reports) to check vectorization.</li>
+    </ul>
+</section>
+</main>
+
+</body>
+</html>
